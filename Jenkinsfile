@@ -59,8 +59,9 @@ pipeline {
             steps {
                 sh '''
                     docker build \
+                        -f application/server/dockerfile \
                         -t "$IMAGE_NAME" \
-                        server
+                        application/server
                 '''
             }
         }
