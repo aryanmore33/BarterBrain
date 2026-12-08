@@ -30,7 +30,7 @@ pipeline {
         }
         stage("Frontend CI") {
             steps {
-                dir('client') {
+                dir('application/client') {
                     sh '''
                         npm ci
                         npm run lint
@@ -42,7 +42,7 @@ pipeline {
         }
         stage("Backend Validation") {
             steps {
-                dir('server') {
+                dir('application/server') {
                     sh '''
                         npm ci
                         node --check server.js
