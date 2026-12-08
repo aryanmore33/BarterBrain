@@ -9,8 +9,8 @@ pipeline {
 
     environment {
         DOCKERHUB_REPO = 'aryanmore33/barterbrain-backend'
-        IMAGE_TAG = ''
-        IMAGE_NAME = ''
+        // IMAGE_TAG = ''
+        // IMAGE_NAME = ''
     }
 
     stages {
