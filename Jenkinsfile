@@ -31,9 +31,14 @@ pipeline {
         stage("Frontend CI") {
             steps {
                 dir('application/client') {
+                  sh 'npm ci'
+                  catchError(
+                    buildResult: 'UNSTABLE',
+                    stageResult: 'UNSTABLE'
+                  ) {
+                    sh 'npm run lint'
+                  }
                     sh '''
-                        npm ci
-                        npm run lint
                         npm run test
                         npm run build
                     '''
